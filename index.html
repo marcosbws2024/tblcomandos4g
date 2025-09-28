@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual E3+4G - Comandos por SMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #34495e;
+  --accent-color: #3498db;
+  --light-bg-color: #f8f9fa;
+  --dark-text-color: #212529;
+}
+
+body {
+  background-color: var(--light-bg-color);
+  font-family: 'Poppins', sans-serif;
+  color: var(--dark-text-color);
+  padding: 2.5rem 1rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-weight: 600;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+h4 {
+  text-align: center;
+  color: var(--secondary-color);
+  margin-bottom: 2rem;
+}
+
+.search-container {
+  max-width: 600px;
+  margin: 0 auto 2rem auto;
+}
+
+#searchInput {
+  border-radius: 25px 0 0 25px;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid #ced4da;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+#searchInput:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  outline: none;
+}
+
+.input-group-text {
+  border-radius: 0 25px 25px 0;
+  background-color: white;
+  border-left: none;
+  padding-right: 1.25rem;
+}
+
+table {
+  font-size: 0.9rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.table-dark th {
+  background-color: var(--primary-color);
+  color: #fff;
+  text-align: center;
+}
+
+th, td {
+  vertical-align: middle;
+  padding: 1rem 1.25rem;
+}
+
+tbody tr:hover {
+  background-color: #e9ecef;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.command-cell {
+  font-family: monospace;
+  background-color: #e9ecef;
+  border-radius: 6px;
+  padding: 5px 10px;
+  display: inline-block;
+  margin: 2px 0;
+}
+
+.description-cell {
+  font-weight: 500;
+}
+
+.note {
+  font-size: 0.85rem;
+  color: var(--secondary-color);
+  margin-top: 1rem;
+  text-align: center;
+}
+
+footer {
+  margin-top: 3rem;
+  font-size: 0.85rem;
+  color: var(--secondary-color);
+  text-align: center;
+  padding: 1rem;
+  background-color: #e9ecef;
+  border-radius: 12px;
+}
+
+footer a {
+  text-decoration: none;
+  color: var(--primary-color);
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1><i class="bi bi-broadcast me-2"></i>MANUAL E3+4G</h1>
+  <h4>Comandos por SMS</h4>
+
+  <div class="search-container">
+    <div class="input-group">
+      <input type="text" id="searchInput" class="form-control" placeholder="Buscar comando, descrição ou número...">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover" id="commandsTable">
+      <thead class="table-dark">
+        <tr>
+          <th>Nº</th>
+          <th>Descrição</th>
+          <th>Comando(s)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td class="description-cell">Registro de dispositivo</td><td><div class="command-cell">REG000000#</div></td></tr>
+        <tr><td>2</td><td class="description-cell">Iniciar /Encerrar a Comunicação</td><td><div class="command-cell">Ligado: SMS1</div><div class="command-cell">Desligado: SMS0</div></td></tr>
+        <tr><td>3</td><td class="description-cell">APN</td><td><div class="command-cell">APN*suaapn*usuário*senha</div></td></tr>
+        <tr><td>4</td><td class="description-cell">Endereço de IP</td><td><div class="command-cell">IP1#999.999.999#0000#</div><div class="command-cell">IP2#999.999.999#0000#</div><div class="command-cell">CXIP</div></td></tr>
+        <tr><td>5</td><td class="description-cell">DNS</td><td><div class="command-cell">DNS#Nome#porta#</div><div class="command-cell">CXIP</div></td></tr>
+        <tr><td>6</td><td class="description-cell">Modo de economia</td><td><div class="command-cell">SDMS0 (Desligado)</div><div class="command-cell">SDMS1 (Meia economia)</div><div class="command-cell">SDMS2 (Máxima)</div></td></tr>
+        <tr><td>7</td><td class="description-cell">Fuso horário</td><td><div class="command-cell">TZE0 (Leste)</div><div class="command-cell">TZW0 (Oeste)</div></td></tr>
+        <tr><td>8</td><td class="description-cell">Transmissão ligado</td><td><div class="command-cell">HBn (5<n<65535)</div></td></tr>
+        <tr><td>9</td><td class="description-cell">Transmissão desligado</td><td><div class="command-cell">SHBn (5<n<65535)</div></td></tr>
+        <tr><td>10</td><td class="description-cell">Alerta de velocidade</td><td><div class="command-cell">SPEEDn (5<n<255)</div><div class="command-cell">SPEED0 (Desligado)</div></td></tr>
+        <tr><td>11</td><td class="description-cell">Bloqueio</td><td><div class="command-cell">ENGOFF (Bloquear)</div><div class="command-cell">ENGON (Desbloquear)</div></td></tr>
+        <tr><td>12</td><td class="description-cell">Entrada 1</td><td><div class="command-cell">MASTER1 (Ignição)</div><div class="command-cell">SLAVE1 (SOS)</div></td></tr>
+        <tr><td>13</td><td class="description-cell">Entrada 2</td><td><div class="command-cell">NEGATIVE2 (Módulo)</div><div class="command-cell">SLAVE2 (SOS)</div><div class="command-cell">MASTER2 (Monitora)</div></td></tr>
+        <tr><td>14</td><td class="description-cell">LBS position</td><td><div class="command-cell">LBSON (Ligado)</div><div class="command-cell">LBSOFF (Desligado)</div></td></tr>
+        <tr><td>15</td><td class="description-cell">Senha do dispositivo</td><td><div class="command-cell">MODIFYPW000000123456</div></td></tr>
+        <tr><td>16</td><td class="description-cell">Acelerômetro</td><td><div class="command-cell">ACCELON (Ligar)</div><div class="command-cell">ACCELOFF (Desligar)</div><div class="command-cell">GSn (0–1000)</div></td></tr>
+        <tr><td>17</td><td class="description-cell">Tipo de comunicação</td><td><div class="command-cell">TCP / UDP</div></td></tr>
+        <tr><td>18</td><td class="description-cell">Protocolo</td><td><div class="command-cell">CHGPROTE3 (E3)</div><div class="command-cell">CHGPROTGT06 (GT06)</div></td></tr>
+        <tr><td>19</td><td class="description-cell">Limpar buffer</td><td><div class="command-cell">CLEARBUFFER</div></td></tr>
+        <tr><td>20</td><td class="description-cell">Antifurto</td><td><div class="command-cell">AFON (Ligado)</div><div class="command-cell">AFOFF (Desligado)</div></td></tr>
+        <tr><td>22</td><td class="description-cell">Controle do equipamento</td><td><div class="command-cell">RST (Restaurar padrão)</div><div class="command-cell">RESTART (Reiniciar)</div></td></tr>
+        <tr><td>23</td><td class="description-cell">Horímetro</td><td><div class="command-cell">HRn (Definir)</div><div class="command-cell">CLEARHORIMETER (Resetar)</div></td></tr>
+        <tr><td>24</td><td class="description-cell">Hodômetro</td><td><div class="command-cell">DKn (KM)</div></td></tr>
+        <tr><td>25</td><td class="description-cell">Detecção de curva</td><td><div class="command-cell">TURNDETON (Ligar)</div><div class="command-cell">TURNDETOFF (Desligar)</div></td></tr>
+        <tr><td>26</td><td class="description-cell">Keep alive</td><td><div class="command-cell">TXn (segundos)</div></td></tr>
+        <tr><td>27</td><td class="description-cell">Detecção de Jammer</td><td><div class="command-cell">JD1,0 (GPS e Rede)</div><div class="command-cell">JD1,1 (GPS)</div><div class="command-cell">JD1,2 (Rede)</div><div class="command-cell">JD0 (Desligado)</div></td></tr>
+        <tr><td>28</td><td class="description-cell">Tipo de bloqueio</td><td><div class="command-cell">MODE1 (Progressivo)</div><div class="command-cell">DC*n1*n2 (Progressão)</div><div class="command-cell">MODE2 (Instantâneo)</div><div class="command-cell">MODE3 (Inverso)</div></td></tr>
+        <tr><td>29</td><td class="description-cell">LED</td><td><div class="command-cell">LEDON (Ligado)</div><div class="command-cell">LEDOFF (Desligado)</div></td></tr>
+        <tr><td>30</td><td class="description-cell">Ignição virtual</td><td><div class="command-cell">IVON (Ligado)</div><div class="command-cell">IVOFF (Desligado)</div></td></tr>
+        <tr><td>31</td><td class="description-cell">Ignição por tensão</td><td><div class="command-cell">VOLTAGEON (Ligar)</div><div class="command-cell">VOLTAGEOFF (Desligar)</div><div class="command-cell">VOLTAGE*t1*t2</div></td></tr>
+        <tr><td>32</td><td class="description-cell">IMEI</td><td><div class="command-cell">Verificar IMEI</div></td></tr>
+        <tr><td>33</td><td class="description-cell">ICCID</td><td><div class="command-cell">Verificar ICCID</div></td></tr>
+        <tr><td>34</td><td class="description-cell">Posição de LBS</td><td><div class="command-cell">Verificar LBS</div></td></tr>
+        <tr><td>35</td><td class="description-cell">Versão de Firmware</td><td><div class="command-cell">Verificar ET</div></td></tr>
+        <tr><td>36</td><td class="description-cell">Latitude e longitude</td><td><div class="command-cell">Verificar LOCA</div></td></tr>
+        <tr><td>37</td><td class="description-cell">Google link</td><td><div class="command-cell">Verificar GOOGLE</div></td></tr>
+        <tr><td>38</td><td class="description-cell">Status</td><td><div class="command-cell">Verificar STATUS</div></td></tr>
+        <tr><td>39</td><td class="description-cell">Configuração</td><td><div class="command-cell">Verificar CHECK</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">⚠️ Para enviar o comando, basta digitá-lo e enviá-lo por SMS para o número do rastreador.</p>
+
+</div>
+
+<footer>
+  <p><strong>BWS IoT</strong><br>
+  Calçada das Acácias, 31 - Alphaville Comercial, Barueri – SP<br>
+  Tel.: +55 11 4191-7482 / 4193-1475 / 94017-4266<br>
+  <a href="mailto:suporte@bwsiot.com"><i class="bi bi-envelope me-1"></i>suporte@bwsiot.com</a> | 
+  <a href="https://bwsiot.com" target="_blank"><i class="bi bi-globe me-1"></i>bwsiot.com</a></p>
+</footer>
+
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function() {
+  let filter = this.value.toLowerCase();
+  let rows = document.querySelectorAll("#commandsTable tbody tr");
+  rows.forEach(row => {
+    let text = row.innerText.toLowerCase();
+    row.style.display = text.includes(filter) ? "" : "none";
+  });
+});
+</script>
+</body>
+</html>
